@@ -8,7 +8,7 @@ The website is everything in the `public` folder: one `.html` file per page, wit
 GitHub stores the site and Cloudflare serves it. `wrangler.jsonc` gives Cloudflare its settings.
 Every change saved to the `main` branch goes live automatically once Cloudflare is connected.
 
-- Project name in Cloudflare: `flower-study`
+- Project name in Cloudflare: `flower-study--weddings-events--website`
 - Build command: leave empty
 - If Cloudflare asks for an output folder: `public`
 

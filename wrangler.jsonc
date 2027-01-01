@@ -1,6 +1,6 @@
 {
   // Tells Cloudflare to serve the files in the public folder as the website.
-  "name": "flower-study",
+  "name": "flower-study--weddings-events--website",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public",
