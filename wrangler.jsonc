@@ -1,9 +1,14 @@
 {
-  // Tells Cloudflare to serve the files in the public folder as the website.
+  // Serves the public folder as the website. src/index.js counts visits and shows /insights.
   "name": "flower-study--weddings-events--website",
+  "main": "src/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/hit", "/insights"]
+  },
+  // Cloudflare creates this database by itself the first time the site is deployed.
+  "d1_databases": [{ "binding": "DB", "database_name": "flower-study-insights" }]
 }

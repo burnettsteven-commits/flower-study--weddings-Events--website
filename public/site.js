@@ -1,3 +1,31 @@
+/* Visit counting. No cookies and nothing that identifies a person. */
+const counting = () => {
+  try { if (localStorage.getItem("no-count")) return false; } catch {}
+  return !navigator.globalPrivacyControl;
+};
+const count = (type, topic) => {
+  if (!counting()) return Promise.resolve();
+  const q = new URLSearchParams(location.search);
+  const body = JSON.stringify({ type, topic, page: location.pathname, ref: document.referrer, source: q.get("utm_source"), campaign: q.get("utm_campaign") });
+  return fetch("/hit", { method: "POST", body, keepalive: true }).catch(() => {});
+};
+count("view");
+document.addEventListener("click", e => {
+  const h = e.target.closest?.("a")?.href || "";
+  const type = h.startsWith("tel:") ? "call" : h.startsWith("mailto:") ? "email" : h.includes("calendar.app.google") ? "chat" : /instagram\.com|facebook\.com/.test(h) ? "social" : "";
+  if (type) count(type);
+});
+document.querySelector("video")?.addEventListener("play", () => count("video"), { once: true });
+const optOut = document.getElementById("no-count");
+if (optOut) {
+  const show = () => { optOut.textContent = counting() ? "Do not count my visits" : "Count my visits again"; };
+  show();
+  optOut.addEventListener("click", () => {
+    try { counting() ? localStorage.setItem("no-count", "1") : localStorage.removeItem("no-count"); } catch {}
+    show();
+  });
+}
+
 /* Enquiry form. It opens the visitor's own email app with the message written out.
    To have enquiries sent straight from the page instead, create a form at a service
    such as Formspree and paste its address between the quotes below. */
@@ -34,6 +62,7 @@ if (form) {
   form.addEventListener("submit", async e => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(form));
+    const counted = count("enquiry", d.type);
     const body = [
       "Enquiry: " + d.type, "Name: " + d.name, "Phone: " + (d.phone || "not given"), "Email: " + d.email,
       dateLabel.textContent + ": " + (d.date || "not given"), placeLabel.textContent + ": " + (d.place || "not given"), "", d.message
@@ -51,6 +80,8 @@ if (form) {
         document.getElementById("done-note").textContent = "Copy the message below and email it to " + EMAIL + ", or call 07904 948921.";
       }
     } else {
+      // Opening the email app can cancel the count, so give it a moment to finish first.
+      await Promise.race([counted, new Promise(r => setTimeout(r, 400))]);
       location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(d.type + " enquiry from " + d.name) + "&body=" + encodeURIComponent(body);
     }
     done.hidden = false;

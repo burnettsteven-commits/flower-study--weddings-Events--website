@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /hit
 
 Sitemap: https://www.flowerstudyweddings.co.uk/sitemap.xml

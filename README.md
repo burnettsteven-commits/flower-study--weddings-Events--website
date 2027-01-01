@@ -22,3 +22,8 @@ Every change saved to the `main` branch goes live automatically once Cloudflare 
 | Phone, email, address | every page: search for `07904 948921` and replace |
 | Portfolio photos | add the photo to `img`, then copy a `<figure>` block in `portfolio.html` |
 | Send the form without an email app | set `FORM_ENDPOINT` at the top of `site.js` |
+
+## Visit dashboard
+
+`/insights` shows visits, sources and contact actions. It needs a secret named `DASH_PASSWORD`
+(Cloudflare project, Settings, Variables and Secrets). Never put the password in this repository.
