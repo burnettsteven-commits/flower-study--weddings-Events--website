@@ -1,9 +1,9 @@
 // Serves the website, counts visits without cookies, and shows the private dashboard at /insights.
 import { dashboard, setup } from "./dashboard.js";
 
-const PAGES = new Set(["/", "/weddings", "/events", "/funeral-flowers", "/portfolio", "/our-pricing", "/areas", "/our-story", "/contact-us", "/privacy"]);
+const PAGES = new Set(["/", "/weddings", "/events", "/corporate", "/funeral-flowers", "/portfolio", "/our-pricing", "/areas", "/our-story", "/contact-us", "/privacy"]);
 const TYPES = new Set(["view", "call", "email", "chat", "enquiry", "social", "video"]);
-const TOPICS = new Set(["Wedding flowers", "Event flowers", "Funeral flowers", "Workshop", "Something else"]);
+const TOPICS = new Set(["Wedding flowers", "Event flowers", "Corporate flowers", "Funeral flowers", "Workshop", "Something else"]);
 const BOTS = /bot|crawl|spider|slurp|headless|preview|lighthouse|monitor|facebookexternalhit/i;
 const KEEP_DAYS = 760;
 

@@ -1,6 +1,6 @@
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const LIVE = "www.flowerstudyweddings.co.uk";
-const PAGE = { "/": "Home", "/weddings": "Weddings", "/events": "Events", "/funeral-flowers": "Funeral flowers", "/portfolio": "Portfolio", "/our-pricing": "Prices", "/areas": "Areas", "/our-story": "Our story", "/contact-us": "Contact", "/privacy": "Privacy", other: "Other" };
+const PAGE = { "/": "Home", "/weddings": "Weddings", "/events": "Events", "/corporate": "Corporate", "/funeral-flowers": "Funeral flowers", "/portfolio": "Portfolio", "/our-pricing": "Prices", "/areas": "Areas", "/our-story": "Our story", "/contact-us": "Contact", "/privacy": "Privacy", other: "Other" };
 const ACT = { enquiry: "Enquiry form", call: "Phone number tapped", email: "Email address tapped", chat: "Chat booking opened" };
 const SRC = { direct: "Direct or unknown", google: "Google", bing: "Bing", duckduckgo: "DuckDuckGo", instagram: "Instagram", facebook: "Facebook", pinterest: "Pinterest", tiktok: "TikTok", chatgpt: "ChatGPT", claude: "Claude", perplexity: "Perplexity", copilot: "Copilot" };
 const n = x => Number(x || 0).toLocaleString("en-GB");

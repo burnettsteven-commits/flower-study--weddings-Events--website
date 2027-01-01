@@ -48,7 +48,7 @@ if (form) {
     for (const k in saved) if (form.elements[k]) form.elements[k].value = saved[k];
   } catch {}
   const choose = () => {
-  const pick = { "#wedding": "Wedding flowers", "#event": "Event flowers", "#funeral": "Funeral flowers", "#workshop": "Workshop" }[location.hash];
+  const pick = { "#wedding": "Wedding flowers", "#event": "Event flowers", "#corporate": "Corporate flowers", "#funeral": "Funeral flowers", "#workshop": "Workshop" }[location.hash];
   if (pick) type.value = pick;
   relabel();
   };
